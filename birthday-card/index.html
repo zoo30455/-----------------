@@ -238,6 +238,12 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
   .card{width:min(80vw,46vh)}
 }
 @media (max-height:560px){.card{width:min(84vw,46vh)}#card{padding-bottom:9vh}}
+
+/* 5-star rarity above the box */
+#rar{position:absolute;left:0;top:0;z-index:5;display:flex;gap:clamp(4px,1vmin,8px);pointer-events:none;opacity:0;transform:translate(-50%,-100%)}
+#rar svg{width:clamp(20px,4.2vmin,32px);height:auto;opacity:0;filter:drop-shadow(0 0 8px rgba(247,207,106,.55))}
+#rar svg:nth-child(2),#rar svg:nth-child(4){margin-top:-6px}
+#rar svg:nth-child(3){margin-top:-10px}
 </style>
 </head>
 <body>
@@ -346,6 +352,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
     </div></div>
   </div>
 
+  <div id="rar" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#star5"/></svg><svg viewBox="0 0 24 24"><use href="#star5"/></svg><svg viewBox="0 0 24 24"><use href="#star5"/></svg><svg viewBox="0 0 24 24"><use href="#star5"/></svg><svg viewBox="0 0 24 24"><use href="#star5"/></svg></div>
   <canvas id="fx"></canvas>
 
   <div class="actions" id="actions">
@@ -448,13 +455,13 @@ const K=1.0;                         // global tempo: bigger = slower
 const wait=ms=>new Promise(r=>setTimeout(r,ms*K));
 const A=(el,kf,o)=>{o=Object.assign({fill:'forwards'},o);o.duration*=K;if(o.delay)o.delay*=K;return el.animate(kf,o)};
 
-const head=$('#head'),splash=$('#splash'),toast1=$('#toast1'),toast2=$('#toast2'),wind=$('#wind'),gems=[...document.querySelectorAll('.gem')],actions=$('#actions'),ring=$('#ring'),box=$('#box'),lid=$('#lid'),beam=$('#beam'),flash=$('#flash'),env=$('#env'),flap=$('#flap'),card=$('#card'),cardRoot=document.body;
-const all=[head,splash,toast1,toast2,...splash.querySelectorAll('.sp>*'),ring,box,lid,beam,flash,env,flap,card,wind,actions,...gems,...rvs,...letters].filter(Boolean);
+const rar=$('#rar'),rarStars=[...document.querySelectorAll('#rar svg')],head=$('#head'),splash=$('#splash'),toast1=$('#toast1'),toast2=$('#toast2'),wind=$('#wind'),gems=[...document.querySelectorAll('.gem')],actions=$('#actions'),ring=$('#ring'),box=$('#box'),lid=$('#lid'),beam=$('#beam'),flash=$('#flash'),env=$('#env'),flap=$('#flap'),card=$('#card'),cardRoot=document.body;
+const all=[rar,...rarStars,head,splash,toast1,toast2,...splash.querySelectorAll('.sp>*'),ring,box,lid,beam,flash,env,flap,card,wind,actions,...gems,...rvs,...letters].filter(Boolean);
 let run=0;
 
 function reset(){
   all.forEach(e=>e.getAnimations&&e.getAnimations().forEach(a=>a.cancel()));
-  [ring,box,beam,flash,env,card,wind,actions,head,splash,toast1,toast2,...gems].forEach(e=>e.style.opacity=0);
+  [rar,...rarStars,ring,box,beam,flash,env,card,wind,actions,head,splash,toast1,toast2,...gems].forEach(e=>e.style.opacity=0);
   document.querySelectorAll('.sig,.skym').forEach(e=>e.remove());
   rvs.forEach(e=>e.style.opacity=0);letters.forEach(e=>e.style.opacity=0);
   stage.classList.remove('done');
@@ -527,6 +534,16 @@ async function play(){
   await wait(1100+6*70);if(!alive())return;
   flash.animate([{opacity:0},{opacity:.7},{opacity:0}],{duration:700});
 
+  /* 1c. five gold stars: the gift is legendary */
+  const br=box.querySelector('svg').getBoundingClientRect(),st0=stage.getBoundingClientRect();
+  rar.style.left=(br.left-st0.left+br.width/2)+'px';rar.style.top=(br.top-st0.top-6)+'px';rar.style.opacity=1;
+  A(box.querySelector('svg'),[{filter:'drop-shadow(0 18px 24px rgba(0,0,0,.45)) drop-shadow(0 0 22px rgba(224,196,138,.18))'},{filter:'drop-shadow(0 18px 24px rgba(0,0,0,.45)) drop-shadow(0 0 34px rgba(247,207,106,.55))'}],{duration:1200,easing:'ease-out'});
+  rarStars.forEach((e,i)=>{
+    A(e,[{opacity:0,transform:'translateY(10px) scale(.3) rotate(-60deg)'},{opacity:1,transform:'translateY(-3px) scale(1.12) rotate(6deg)',offset:.65},{opacity:1,transform:'none'}],{duration:650,delay:i*170,easing:'cubic-bezier(.25,.8,.3,1)'});
+    setTimeout(()=>{if(!alive())return;const r=e.getBoundingClientRect();shock(r.left-st0.left+r.width/2,r.top-st0.top+r.height/2,34,700)},i*170+380);
+  });
+  await wait(4*170+650+900);if(!alive())return;
+
   /* 2. box trembles, light seeps out, lid pops off */
   A(box,[{transform:`translateY(${by}px) rotate(0)`},{transform:`translateY(${by}px) rotate(-1deg) scale(1.01)`},{transform:`translateY(${by}px) rotate(1deg) scale(1.015)`},
          {transform:`translateY(${by}px) rotate(-1.2deg) scale(1.02)`},{transform:`translateY(${by}px) rotate(1.2deg) scale(1.025)`},{transform:`translateY(${by}px) rotate(0) scale(1.02)`}],{duration:700,easing:'ease-in-out'});
@@ -534,6 +551,7 @@ async function play(){
   await wait(760);if(!alive())return;
   A(beam,[{opacity:0},{opacity:.95,offset:.25},{opacity:.7}],{duration:900,easing:'ease-out'});
   A(flash,[{opacity:0},{opacity:1,offset:.15},{opacity:0}],{duration:1100,easing:'ease-out'});
+  A(rar,[{opacity:1,transform:'translate(-50%,-100%)'},{opacity:0,transform:'translate(-50%,-160%)'}],{duration:900,easing:'ease-in'});
   A(lid,[{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate(26px,-100px) rotate(12deg)',opacity:1,offset:.55},{transform:'translate(44px,-70px) rotate(22deg)',opacity:0}],{duration:1100,easing:'cubic-bezier(.2,.8,.3,1)'});
   burst(bp.x,bp.y-50,24,{ang:undefined,speed:3.2,spread:2.2,g:.015,life:100,size:6});
   shock(bp.x,bp.y-30,220,1300);
