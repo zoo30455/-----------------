@@ -403,10 +403,11 @@ function follow(el,ms){const t0=performance.now();(function f(n){const p=rect(el
   if(n-t0<ms)requestAnimationFrame(f)})(t0)}
 function shock(x,y,size,ms){
   const d=document.createElement('div');d.className='shock';d.style.cssText=`left:${x-size/2}px;top:${y-size/2}px;width:${size}px;height:${size}px`;stage.appendChild(d);
-  d.animate([{transform:'scale(.15)',opacity:.9},{transform:'scale(2.6)',opacity:0}],{duration:ms,easing:'cubic-bezier(.1,.7,.2,1)'}).onfinish=()=>d.remove();
+  d.animate([{transform:'scale(.15)',opacity:.9},{transform:'scale(2.6)',opacity:0}],{duration:ms*K,easing:'cubic-bezier(.1,.7,.2,1)'}).onfinish=()=>d.remove();
 }
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const A=(el,kf,o)=>el.animate(kf,Object.assign({fill:'forwards'},o));
+const K=1.6;                         // global tempo: bigger = slower
+const wait=ms=>new Promise(r=>setTimeout(r,ms*K));
+const A=(el,kf,o)=>{o=Object.assign({fill:'forwards'},o);o.duration*=K;if(o.delay)o.delay*=K;return el.animate(kf,o)};
 
 const wind=$('#wind'),gems=[...document.querySelectorAll('.gem')],actions=$('#actions'),ring=$('#ring'),box=$('#box'),lid=$('#lid'),beam=$('#beam'),flash=$('#flash'),env=$('#env'),flap=$('#flap'),card=$('#card'),cardRoot=document.body;
 const all=[ring,box,lid,beam,flash,env,flap,card,wind,actions,...gems,...rvs,...letters].filter(Boolean);
@@ -448,7 +449,7 @@ async function play(){
   /* 2. box trembles, light seeps out, lid pops off */
   A(box,[{transform:`translateY(${by}px) rotate(0)`},{transform:`translateY(${by}px) rotate(-2.2deg) scale(1.02)`},{transform:`translateY(${by}px) rotate(2.2deg) scale(1.03)`},
          {transform:`translateY(${by}px) rotate(-2.6deg) scale(1.04)`},{transform:`translateY(${by}px) rotate(2.6deg) scale(1.05)`},{transform:`translateY(${by}px) rotate(0) scale(1.04)`}],{duration:700,easing:'ease-in-out'});
-  for(let i=0;i<8;i++)setTimeout(()=>alive()&&burst(bp.x+(Math.random()-.5)*60,bp.y-20,1,{ang:-Math.PI/2+(Math.random()-.5),speed:1.6,g:.02,life:60,size:4}),i*45);
+  for(let i=0;i<8;i++)setTimeout(()=>alive()&&burst(bp.x+(Math.random()-.5)*60,bp.y-20,1,{ang:-Math.PI/2+(Math.random()-.5),speed:1.6,g:.02,life:60,size:4}),i*45*K);
   await wait(760);if(!alive())return;
   A(beam,[{opacity:0},{opacity:.95,offset:.25},{opacity:.7}],{duration:900,easing:'ease-out'});
   A(flash,[{opacity:0},{opacity:1,offset:.15},{opacity:0}],{duration:1100,easing:'ease-out'});
@@ -462,7 +463,7 @@ async function play(){
          {opacity:1,transform:`translate(${-W*.03}px,${by-H*.13}px) scale(.42) rotate(-8deg)`,offset:.18,easing:'cubic-bezier(.2,.8,.3,1)'},
          {opacity:1,transform:`translate(${W*.05}px,${-H*.17}px) scale(.82) rotate(7deg)`,offset:.62,easing:'ease-in-out'},
          {opacity:1,transform:`translate(0,${-H*.015}px) scale(1) rotate(0)`}],{duration:1900,easing:'cubic-bezier(.3,.6,.3,1)'});
-  follow(env,1900);
+  follow(env,1900*K);
   A(box,[{opacity:1},{opacity:.0,transform:`translateY(${by+H*.1}px) scale(.9)`}],{duration:1600,delay:700,easing:'ease-in'});
   A(beam,[{opacity:.7},{opacity:0}],{duration:1400,delay:600});
   await wait(2000);if(!alive())return;
