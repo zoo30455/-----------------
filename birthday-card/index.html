@@ -59,7 +59,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
   background:linear-gradient(to top,rgba(255,232,170,.55),rgba(255,232,170,.12) 60%,transparent);
   clip-path:polygon(38% 100%,62% 100%,100% 0,0 0);filter:blur(10px)}
 #flash{opacity:0;background:radial-gradient(circle at 50% 50%,rgba(255,240,200,.55),rgba(255,240,200,0) 50%)}
-.shock{position:absolute;border:2px solid rgba(240,214,150,.9);border-radius:50%;pointer-events:none;z-index:2;box-shadow:0 0 18px rgba(240,214,150,.5)}
+.shock{position:absolute;border:1px solid rgba(240,214,150,.75);border-radius:50%;pointer-events:none;z-index:2;box-shadow:0 0 18px rgba(240,214,150,.5)}
 
 /* box */
 #box{opacity:0}
@@ -102,8 +102,8 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
 .title .l{display:block;white-space:nowrap}
 .title .l span{display:inline-block;opacity:0;background:linear-gradient(#c79a45,#8a5f1e 60%,#b98a3a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .title .l.sm{font-size:.74em}
-.shine span{animation:shine 2.8s ease-in-out infinite;animation-delay:calc(var(--i)*.09s)}
-@keyframes shine{0%,60%,100%{filter:brightness(1)}30%{filter:brightness(1.55)}}
+.shine span{animation:shine 4s ease-in-out infinite;animation-delay:calc(var(--i)*.09s)}
+@keyframes shine{0%,60%,100%{filter:brightness(1)}30%{filter:brightness(1.22)}}
 .orn{width:58cqw;height:4cqw}
 .msg{font:600 italic 6.4cqw/1.2 var(--body);color:var(--ink);max-width:72cqw;text-wrap:balance}
 .msg b{font-style:normal;font-weight:600;color:#7d5619}
@@ -207,7 +207,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
 #splash{opacity:0;z-index:5}
 .sp{text-align:center;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.4vmin,20px);padding:0 24px}
 .sp1{font:700 clamp(10px,1.8vmin,14px)/1 var(--display);letter-spacing:.5em;text-transform:uppercase;color:var(--gold-dim);padding-left:.5em}
-.sp2{font:700 clamp(32px,9vmin,72px)/1.05 var(--display);letter-spacing:.06em;background:linear-gradient(#f3dc9d,#c79a45 60%,#a97c34);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 18px rgba(224,196,138,.25))}
+.sp2{text-wrap:balance;font:700 clamp(30px,8.4vmin,72px)/1.1 var(--display);letter-spacing:.06em;background:linear-gradient(#f3dc9d,#c79a45 60%,#a97c34);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 18px rgba(224,196,138,.25))}
 .spline{width:min(72vw,560px);height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative}
 .spline::after{content:"";position:absolute;left:50%;top:-4px;width:9px;height:9px;background:var(--gold);transform:translateX(-50%) rotate(45deg)}
 .sp3{font:600 italic clamp(16px,2.8vmin,22px)/1.2 var(--body);color:#c9c2b0;letter-spacing:.06em}
@@ -223,6 +223,21 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
 .toast b{display:block;font:700 12px/1.2 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--paper)}
 .toast span{display:block;font:500 italic 15px/1.3 var(--body);color:#b9b9c4;margin-top:3px}
 .toast.t2{top:140px}
+
+/* phones */
+@media (max-width:620px){
+  .head{top:28px;letter-spacing:.3em;gap:10px}
+  .toast,.toast.t2{left:50%;right:auto;top:auto;bottom:80px;width:min(300px,calc(100vw - 48px));margin-left:calc(min(300px,calc(100vw - 48px))/-2)}
+  .actions{gap:8px;bottom:max(24px,env(safe-area-inset-bottom));padding:0 16px}
+  .btn{padding:11px 14px;letter-spacing:.08em;font-size:10.5px}
+  .panel{padding:22px 18px 18px}
+  .panel p{font-size:17px}
+  .note{font-size:14px}
+  .slots{gap:8px}
+  #card{padding-bottom:4vh}
+  .card{width:min(80vw,46vh)}
+}
+@media (max-height:560px){.card{width:min(84vw,46vh)}#card{padding-bottom:9vh}}
 </style>
 </head>
 <body>
@@ -458,16 +473,16 @@ async function play(){
   /* 0. event splash with a passing meteor */
   const sp=[...splash.querySelectorAll('.sp>*')];
   splash.style.opacity=1;
-  A(sp[0],[{opacity:0,letterSpacing:'.9em'},{opacity:1,letterSpacing:'.5em'}],{duration:1200,easing:'ease-out'});
+  A(sp[0],[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:1200,easing:'ease-out'});
   A(sp[1],[{opacity:1,transform:'scaleX(0)'},{opacity:1,transform:'scaleX(1)'}],{duration:1300,delay:200,easing:'cubic-bezier(.2,.8,.2,1)'});
-  A(sp[2],[{opacity:0,transform:'scale(.92)',filter:'blur(8px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:1300,delay:500,easing:'cubic-bezier(.2,.8,.2,1)'});
+  A(sp[2],[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:1500,delay:500,easing:'cubic-bezier(.2,.8,.2,1)'});
   A(sp[3],[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:900,delay:1300,easing:'ease-out'});
   A(wind,[{opacity:0},{opacity:.4}],{duration:3000});
   const meteor=(y,delay,rot)=>{const m=document.createElement('div');m.className='skym';stage.appendChild(m);
     m.animate([{opacity:0,transform:`translate(${-W*.1}px,${H*y}px) rotate(${rot}deg)`},{opacity:1,offset:.15},{opacity:0,transform:`translate(${W*1.05}px,${H*(y+.34)}px) rotate(${rot}deg)`}],{duration:1500,delay,easing:'ease-in'}).onfinish=()=>m.remove()};
   meteor(.08,500,18);meteor(.3,1500,18);
   await wait(3000);if(!alive())return;
-  A(splash,[{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.06) translateY(-10px)'}],{duration:800,easing:'ease-in'});
+  A(splash,[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-14px)'}],{duration:900,easing:'ease-in-out'});
   A(head,[{opacity:0},{opacity:.75}],{duration:1200});
   await wait(700);if(!alive())return;
 
@@ -476,10 +491,10 @@ async function play(){
   await wait(500);if(!alive())return;
   const c0={x:W/2,y:H/2+by};
   burst(c0.x,c0.y-H*.3,8,{speed:1.2,spread:1.4,g:.05,life:70,size:5});
-  A(box,[{opacity:0,transform:`translateY(${-H*.34}px) scale(.55) rotate(-10deg)`,filter:'blur(6px)'},
-         {opacity:1,transform:`translateY(${by*1.0+10}px) scale(1.06) rotate(1.5deg)`,filter:'blur(0)',offset:.68},
-         {opacity:1,transform:`translateY(${by-6}px) scale(.98) rotate(-.6deg)`,offset:.84},
-         {opacity:1,transform:`translateY(${by}px) scale(1) rotate(0)`,filter:'blur(0)'}],{duration:1300,easing:'cubic-bezier(.3,.7,.3,1)'});
+  A(box,[{opacity:0,transform:`translateY(${-H*.34}px) scale(.7) rotate(-3deg)`},
+         {opacity:1,transform:`translateY(${by*1.0+10}px) scale(1.02) rotate(.4deg)`,offset:.7},
+         {opacity:1,transform:`translateY(${by-6}px) scale(.995) rotate(0deg)`,offset:.86},
+         {opacity:1,transform:`translateY(${by}px) scale(1) rotate(0)`}],{duration:1400,easing:'cubic-bezier(.3,.7,.3,1)'});
   await wait(900);if(!alive())return;
   const bp=rect(box);
   shock(bp.x,bp.y+40,160,1100);shock(bp.x,bp.y+40,160,1500);
@@ -513,21 +528,21 @@ async function play(){
   flash.animate([{opacity:0},{opacity:.7},{opacity:0}],{duration:700});
 
   /* 2. box trembles, light seeps out, lid pops off */
-  A(box,[{transform:`translateY(${by}px) rotate(0)`},{transform:`translateY(${by}px) rotate(-2.2deg) scale(1.02)`},{transform:`translateY(${by}px) rotate(2.2deg) scale(1.03)`},
-         {transform:`translateY(${by}px) rotate(-2.6deg) scale(1.04)`},{transform:`translateY(${by}px) rotate(2.6deg) scale(1.05)`},{transform:`translateY(${by}px) rotate(0) scale(1.04)`}],{duration:700,easing:'ease-in-out'});
+  A(box,[{transform:`translateY(${by}px) rotate(0)`},{transform:`translateY(${by}px) rotate(-1deg) scale(1.01)`},{transform:`translateY(${by}px) rotate(1deg) scale(1.015)`},
+         {transform:`translateY(${by}px) rotate(-1.2deg) scale(1.02)`},{transform:`translateY(${by}px) rotate(1.2deg) scale(1.025)`},{transform:`translateY(${by}px) rotate(0) scale(1.02)`}],{duration:700,easing:'ease-in-out'});
   for(let i=0;i<8;i++)setTimeout(()=>alive()&&burst(bp.x+(Math.random()-.5)*60,bp.y-20,1,{ang:-Math.PI/2+(Math.random()-.5),speed:1.6,g:.02,life:60,size:4}),i*45*K);
   await wait(760);if(!alive())return;
   A(beam,[{opacity:0},{opacity:.95,offset:.25},{opacity:.7}],{duration:900,easing:'ease-out'});
   A(flash,[{opacity:0},{opacity:1,offset:.15},{opacity:0}],{duration:1100,easing:'ease-out'});
-  A(lid,[{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate(34px,-110px) rotate(24deg)',opacity:1,offset:.55},{transform:'translate(60px,-60px) rotate(48deg)',opacity:0}],{duration:1100,easing:'cubic-bezier(.2,.8,.3,1)'});
+  A(lid,[{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate(26px,-100px) rotate(12deg)',opacity:1,offset:.55},{transform:'translate(44px,-70px) rotate(22deg)',opacity:0}],{duration:1100,easing:'cubic-bezier(.2,.8,.3,1)'});
   burst(bp.x,bp.y-50,24,{ang:undefined,speed:3.2,spread:2.2,g:.015,life:100,size:6});
   shock(bp.x,bp.y-30,220,1300);
   await wait(300);if(!alive())return;
 
   /* 3. envelope rises out and flies to the center */
-  A(env,[{opacity:0,transform:`translate(0,${by}px) scale(.22) rotate(-16deg)`},
-         {opacity:1,transform:`translate(${-W*.03}px,${by-H*.13}px) scale(.42) rotate(-8deg)`,offset:.18,easing:'cubic-bezier(.2,.8,.3,1)'},
-         {opacity:1,transform:`translate(${W*.05}px,${-H*.17}px) scale(.82) rotate(7deg)`,offset:.62,easing:'ease-in-out'},
+  A(env,[{opacity:0,transform:`translate(0,${by}px) scale(.25) rotate(-6deg)`},
+         {opacity:1,transform:`translate(${-W*.03}px,${by-H*.13}px) scale(.45) rotate(-3deg)`,offset:.18,easing:'cubic-bezier(.2,.8,.3,1)'},
+         {opacity:1,transform:`translate(${W*.05}px,${-H*.17}px) scale(.85) rotate(3deg)`,offset:.62,easing:'ease-in-out'},
          {opacity:1,transform:`translate(0,${-H*.015}px) scale(1) rotate(0)`}],{duration:1900,easing:'cubic-bezier(.3,.6,.3,1)'});
   follow(env,1900*K);
   A(box,[{opacity:1},{opacity:.0,transform:`translateY(${by+H*.1}px) scale(.9)`}],{duration:1600,delay:700,easing:'ease-in'});
@@ -542,7 +557,7 @@ async function play(){
   const cc=rect(env);
   shock(cc.x,cc.y,200,1400);
   A(flash,[{opacity:0},{opacity:.9,offset:.2},{opacity:0}],{duration:1200});
-  A(card,[{opacity:0,transform:`translateY(${H*.03}px) scale(${s0}) rotateX(40deg)`},
+  A(card,[{opacity:0,transform:`translateY(${H*.03}px) scale(${s0}) rotateX(18deg)`},
           {opacity:1,transform:'translateY(0) scale(1) rotateX(0)'}],{duration:1300,easing:'cubic-bezier(.2,.9,.2,1)'});
   A(env,[{opacity:1,transform:`translate(0,${-H*.015}px) scale(1)`},{opacity:0,transform:`translate(0,${H*.1}px) scale(.8)`}],{duration:900,delay:250,easing:'ease-in'});
   A(ring,[{opacity:.55},{opacity:.7}],{duration:1500});
@@ -551,17 +566,18 @@ async function play(){
   /* 5. text appears */
   const seq=[rvs[0],rvs[1]];
   seq.forEach((e,i)=>A(e,[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:700,delay:i*140,easing:'ease-out'}));
-  letters.forEach((e,i)=>A(e,[{opacity:0,transform:'translateY(26px) scale(.8)',filter:'blur(8px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:800,delay:300+i*70,easing:'cubic-bezier(.2,.9,.2,1)'}));
+  letters.forEach((e,i)=>A(e,[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:900,delay:300+i*60,easing:'cubic-bezier(.25,.8,.25,1)'}));
   const tail=rvs.slice(2);
   tail.forEach((e,i)=>A(e,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:800,delay:1100+i*260,easing:'ease-out'}));
   gems.forEach((g,i)=>A(g,[{opacity:0,transform:'translateY(30px) scale(.5)'},{opacity:.7,transform:'none'}],{duration:1000,delay:1800+i*220,easing:'cubic-bezier(.2,.9,.2,1)'}));
   await wait(3000);if(!alive())return;
   stage.classList.add('done');
   /* 6. in-game style notifications */
+  const phone=W<620;
   const toast=(el,hold)=>A(el,[{opacity:0,transform:'translateX(60px)'},{opacity:1,transform:'none',offset:.12},{opacity:1,transform:'none',offset:.85},{opacity:0,transform:'translateX(40px)'}],{duration:hold,easing:'ease-out'});
-  toast(toast1,3600);
-  await wait(900);if(!alive())return;
-  toast(toast2,3400);
+  toast(toast1,phone?2400:3600);
+  await wait(phone?2200:900);if(!alive())return;
+  toast(toast2,phone?2600:3400);
   await wait(900);if(!alive())return;
   A(actions,[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:900,easing:'ease-out'});
   letters.forEach(l=>l.parentElement.classList.add('shine'));
