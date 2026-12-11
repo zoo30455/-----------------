@@ -287,7 +287,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
   <div class="layer" id="count" aria-hidden="true"><span></span></div>
   <div class="layer" id="splash"><div class="sp"><div class="sp1">New Year event</div><div class="spline"></div><div class="sp2">A Gift For You</div><div class="sp3">Celebrating 2027</div></div></div>
   <div class="toast" id="toast1"><svg viewBox="0 0 24 24" fill="none" stroke="#e0c48a" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/><circle cx="20" cy="5" r="3" fill="#d9644a" stroke="none"/></svg><div><b>New mail received</b><span>Check your in-game mailbox.</span></div></div>
-  <div class="toast t2" id="toast2"><svg viewBox="0 0 48 48"><use href="#giftico"/></svg><div><b>New Year gift sent</b><span>Waiting to be claimed.</span></div></div>
+  <div class="toast t2" id="toast2"><svg viewBox="0 0 48 48"><use href="#moon"/></svg><div><b>Moonlit gift &times;3 sent</b><span>Waiting to be claimed.</span></div></div>
 
   <svg id="wind" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <path d="M-40 520C140 470 220 560 360 510S520 420 640 470"/>
@@ -306,6 +306,10 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
     <linearGradient id="spCap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34508a"/><stop offset="1" stop-color="#1c2c55"/></linearGradient>
     <linearGradient id="spBag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9955a"/><stop offset="1" stop-color="#8e6235"/></linearGradient>
     <radialGradient id="gsG" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#f0cf7e"/><stop offset="1" stop-color="#b8873a"/></radialGradient>
+    <linearGradient id="moonG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset=".55" stop-color="#e8c46f"/><stop offset="1" stop-color="#b98a3a"/></linearGradient>
+    <mask id="moonCut"><rect width="48" height="48" fill="#fff"/><circle cx="31" cy="17" r="14" fill="#000"/></mask>
+    <symbol id="moon" viewBox="0 0 48 48"><circle cx="22" cy="26" r="17" fill="url(#moonG)" mask="url(#moonCut)"/>
+      <g fill="#fff3cf"><path d="M33 7Q33.6 10.4 37 11Q33.6 11.6 33 15Q32.4 11.6 29 11Q32.4 10.4 33 7z"/><path d="M41 18Q41.5 20.5 44 21Q41.5 21.5 41 24Q40.5 21.5 38 21Q40.5 20.5 41 18z"/><path d="M37.5 29Q38 31 40 31.5Q38 32 37.5 34Q37 32 35 31.5Q37 31 37.5 29z"/></g></symbol>
     <symbol id="star5" viewBox="-12 -12 24 24"><path d="M0-11L3.2-3.6 11-3.4 4.9 1.5 7 9 0 4.7-7 9-4.9 1.5-11-3.4-3.2-3.6z" fill="#f7cf6a" stroke="#fff0c2" stroke-width=".8" stroke-linejoin="round"/></symbol>
   </defs></svg>
   <div class="gem" id="g1" style="left:9%;top:30%"><svg viewBox="0 0 40 48"><use href="#primo"/></svg></div>
@@ -346,7 +350,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
         <rect x="87" y="92" width="26" height="92" fill="url(#gGold)"/>
         <rect x="30" y="176" width="140" height="8" rx="2" fill="url(#gGold)"/>
         <g fill="#e0c48a" opacity=".85">
-          <path d="M55 130q0 6 6 6q-6 0-6 6q0-6-6-6q6 0 6-6z"/><path d="M145 130q0 6 6 6q-6 0-6 6q0-6-6-6q6 0 6-6z"/>
+          </g><use href="#moon" x="43" y="120" width="24" height="24"/><use href="#moon" x="133" y="120" width="24" height="24"/><g fill="#e0c48a" opacity=".85">
           <path d="M55 158q0 4 4 4q-4 0-4 4q0-4-4-4q4 0 4-4z"/><path d="M145 158q0 4 4 4q-4 0-4 4q0-4-4-4q4 0 4-4z"/>
         </g>
       </g>
@@ -377,7 +381,7 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
       <div class="paper">
         <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
         <div class="inner">
-          <svg class="emblem rv" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-11Q.9-.9 11 0Q.9.9 0 11Q-.9.9-11 0Q-.9-.9 0-11z" fill="#b98a3a"/><circle r="3.4" fill="none" stroke="#7d5619" stroke-width=".7"/></svg>
+          <svg class="emblem rv" viewBox="0 0 48 48" aria-hidden="true"><use href="#moon"/></svg>
           <div class="eyebrow rv">New Year 2027</div>
           <h1 class="title" id="title" aria-label="Happy New Year!">
             <span class="l" aria-hidden="true">Happy</span>
@@ -385,8 +389,8 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
           </h1>
           <svg class="orn rv" viewBox="0 0 200 14" fill="none" stroke="#a98445" aria-hidden="true"><path d="M4 7H84M116 7H196" stroke-width="1"/><path d="M100 0Q101.5 5.5 107 7Q101.5 8.5 100 14Q98.5 8.5 93 7Q98.5 5.5 100 0z" fill="#a98445" stroke="none"/><circle cx="88" cy="7" r="1.6" fill="#a98445" stroke="none"/><circle cx="112" cy="7" r="1.6" fill="#a98445" stroke="none"/></svg>
           <p class="msg rv">Your gift is waiting for you<br>in your <b>in-game mail</b>.</p>
-          <p class="small rv">Open Genshin Impact and check your mailbox.</p>
-          <div class="tag rv"><svg viewBox="0 0 24 24" fill="none" stroke="#e0c48a" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></svg>New mail</div>
+          <p class="small rv">Three moons will light up your new year.</p>
+          <div class="tag rv"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#moon"/></svg>New mail &times;3</div>
         </div>
       </div>
     </div></div>
@@ -428,14 +432,14 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
     <div class="panel" id="mailPanel">
       <h2 id="mailT">Happy New Year!</h2>
       <div class="meta">From: A friend &middot; In-game mail</div>
-      <p>Happy New Year! I sent your gifts to your in-game mail in Genshin Impact. Log in, open the mailbox and claim them whenever you are ready.</p>
+      <p>Happy New Year! Three moonlit blessings are on their way to your in-game mail in Genshin Impact. Log in, open the mailbox and claim them whenever you are ready.</p>
       <h3>Attachments</h3>
       <div class="slots">
-        <div class="slot r5"><svg viewBox="0 0 48 48"><use href="#giftico"/></svg><b>x1</b><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#f6e3a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div></div>
-        <div class="slot r4"><svg viewBox="0 0 40 48"><use href="#primo"/></svg><b>x1600</b><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#f6e3a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div></div>
-        <div class="slot r3"><svg viewBox="0 0 40 40"><use href="#mora"/></svg><b>x99999</b><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#f6e3a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div></div>
+        <div class="slot r5"><svg viewBox="0 0 48 48"><use href="#moon"/></svg><b>x3</b><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#f6e3a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div></div>
+        <div class="slot r4"><svg viewBox="0 0 40 48"><use href="#primo"/></svg><b>90/day</b><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#f6e3a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div></div>
+        <div class="slot r3"><svg viewBox="0 0 48 48" fill="none" stroke="#f1e9d8" stroke-width="2.4" stroke-linejoin="round"><rect x="7" y="10" width="34" height="30" rx="3"/><path d="M7 18h34M16 6v8M32 6v8"/><text x="24" y="35" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="13" fill="#f1e9d8" stroke="none">90</text></svg><b>days</b><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#f6e3a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div></div>
       </div>
-      <p class="note">The items shown here are just for fun. Your real gifts are in your in-game mailbox.</p>
+      <p class="note">A little hint: one moon a month, three months of light. The real gift is in your in-game mailbox.</p>
       <div class="row"><button class="btn ghost" id="mailClose" type="button">Close</button><button class="btn primary" id="mailClaim" type="button">Claim all</button></div>
     </div>
   </div>
@@ -444,8 +448,8 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
     <div class="sky"></div><div class="beamw"></div><div class="meteor"></div><div class="burst"></div>
     <div class="reveal">
       <div class="stars"><svg viewBox="0 0 24 24"><use href="#star5"/></svg><svg viewBox="0 0 24 24"><use href="#star5"/></svg><svg viewBox="0 0 24 24"><use href="#star5"/></svg><svg viewBox="0 0 24 24"><use href="#star5"/></svg><svg viewBox="0 0 24 24"><use href="#star5"/></svg></div>
-      <svg class="wgift" viewBox="0 0 48 48"><use href="#giftico"/></svg>
-      <div class="wname">New Year Gift</div>
+      <svg class="wgift" viewBox="0 0 48 48"><use href="#moon"/></svg>
+      <div class="wname">A Moonlit Gift &times;3</div>
       <div class="wsub">Waiting for you in your in-game mail</div>
       <button class="btn primary" id="wishClose" type="button">Continue</button>
     </div>
