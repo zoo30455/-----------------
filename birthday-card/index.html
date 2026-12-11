@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Birthday gift letter</title>
-<meta name="claude:search" content="An animated birthday greeting card in the style of a fantasy game web event. A gift box appears with sparkles, opens, and a letter flies out and unfolds into a card that says Happy Birthday and that a gift is waiting in the in-game mail. Dark navy and muted gold, with a replay button.">
+<meta name="claude:search" content="An animated birthday greeting card in the style of a fantasy game web event. A gift box appears with sparkles, opens, and a letter flies out and unfolds into a card that says Happy Birthday and that a gift is waiting in the in-game mail. Starts with a tap, has a small mail-sprite companion with speech bubbles, a mail panel and a wish animation. Dark navy and muted gold.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;1,600&display=swap" rel="stylesheet">
@@ -244,6 +244,46 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
 #rar svg{width:clamp(20px,4.2vmin,32px);height:auto;opacity:0;filter:drop-shadow(0 0 8px rgba(247,207,106,.55))}
 #rar svg:nth-child(2),#rar svg:nth-child(4){margin-top:-6px}
 #rar svg:nth-child(3){margin-top:-10px}
+
+/* companion: a little mail sprite (original character) */
+.sprite{display:block;width:100%;height:auto;overflow:visible}
+.sprite .sp-all{animation:spfloat 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes spfloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+.sprite .sp-eyes{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.6s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.sprite .sp-wl,.sprite .sp-wr{transform-box:fill-box;animation:flap .9s ease-in-out infinite}
+.sprite .sp-wl{transform-origin:100% 60%}.sprite .sp-wr{transform-origin:0% 60%}
+@keyframes flap{50%{transform:scaleX(.78) rotate(4deg)}}
+.sprite .sp-arm{transform-box:fill-box;transform-origin:20% 90%;animation:wave 1.6s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(18deg)}}
+.sprite .sp-ant{transform-box:fill-box;transform-origin:50% 100%;animation:ant 2.4s ease-in-out infinite}
+@keyframes ant{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+
+/* intro: tap to start */
+#intro{position:absolute;inset:0;z-index:14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.6vmin,22px);cursor:pointer;
+  background:radial-gradient(ellipse 50% 40% at 50% 45%,rgba(224,196,138,.10),transparent 70%);-webkit-tap-highlight-color:transparent;outline:none;padding:24px;text-align:center}
+#intro .who{position:relative;width:clamp(120px,26vmin,200px)}
+#intro .who::before{content:"";position:absolute;left:50%;top:55%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  border:1px solid rgba(224,196,138,.35);animation:ipulse 2.6s ease-out infinite}
+#intro .who::after{content:"";position:absolute;left:50%;top:55%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  border:1px solid rgba(224,196,138,.35);animation:ipulse 2.6s 1.3s ease-out infinite}
+@keyframes ipulse{from{transform:translate(-50%,-50%) scale(.7);opacity:.9}to{transform:translate(-50%,-50%) scale(1.35);opacity:0}}
+#intro .i1{font:700 clamp(10px,1.8vmin,13px)/1 var(--display);letter-spacing:.45em;text-transform:uppercase;color:var(--gold-dim);padding-left:.45em;margin-top:8px}
+#intro .i2{font:600 italic clamp(20px,4vmin,30px)/1.2 var(--body);color:var(--paper);text-wrap:balance}
+#intro .tap{margin-top:clamp(10px,3vmin,26px);display:flex;align-items:center;gap:12px;font:700 clamp(11px,1.8vmin,13px)/1 var(--display);letter-spacing:.38em;text-transform:uppercase;color:var(--gold);
+  animation:tapb 2.2s ease-in-out infinite;padding-left:.38em}
+#intro .tap::before,#intro .tap::after{content:"";width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+@keyframes tapb{0%,100%{opacity:.35}50%{opacity:1}}
+#intro:focus-visible .tap{outline:1px solid var(--gold);outline-offset:8px}
+
+/* companion in the scene */
+#pal{position:absolute;left:5%;bottom:13%;width:clamp(96px,14vmin,140px);z-index:8;opacity:0;pointer-events:none}
+#say{position:absolute;left:62%;bottom:96%;width:max-content;max-width:190px;padding:9px 14px;border-radius:14px 14px 14px 3px;
+  background:#f1e9d8;color:#3b3550;font:600 italic 17px/1.2 var(--body);box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0}
+@media (max-width:620px){
+  #pal{left:auto;right:14px;bottom:auto;top:46px;width:66px}
+  #say{left:auto;right:92%;bottom:auto;top:18%;max-width:150px;font-size:14px;border-radius:14px 3px 14px 14px;padding:7px 11px}
+}
 </style>
 </head>
 <body>
@@ -266,10 +306,14 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
     <symbol id="primo" viewBox="0 0 40 48"><path d="M20 1L38 16 32 40 20 47 8 40 2 16z" fill="url(#pgA)" stroke="#e8ecff" stroke-width="1.2" stroke-linejoin="round"/><path d="M20 1L38 16 20 22 2 16z" fill="url(#pgB)" opacity=".75"/><path d="M20 22L32 40 20 47 8 40z" fill="#4a52b0" opacity=".35"/><path d="M20 13Q21 20 28 21Q21 22 20 29Q19 22 12 21Q19 20 20 13z" fill="#fff" opacity=".9"/></symbol>
     <symbol id="mora" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="url(#mGold)" stroke="#fff1c4" stroke-width="1.5"/><circle cx="20" cy="20" r="13" fill="none" stroke="#9a6a22" stroke-width="1.2"/><rect x="14" y="14" width="12" height="12" fill="#9a6a22" opacity=".85"/><rect x="17" y="17" width="6" height="6" fill="#e9c56f"/></symbol>
     <symbol id="giftico" viewBox="0 0 48 48"><rect x="6" y="20" width="36" height="24" rx="2" fill="#2f5384" stroke="#f0d28f" stroke-width="1.4"/><rect x="4" y="14" width="40" height="9" rx="2" fill="#3f6aa3" stroke="#f0d28f" stroke-width="1.4"/><rect x="21" y="14" width="6" height="30" fill="#e8c46f"/><path d="M24 14C16 14 12 5 18 4S24 10 24 14zM24 14C32 14 36 5 30 4S24 10 24 14z" fill="#e8c46f" stroke="#9a6a22" stroke-width="1"/></symbol>
+    <radialGradient id="spBody" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#ece7f8"/><stop offset="1" stop-color="#c9c1e6"/></radialGradient>
+    <linearGradient id="spWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bff0e4" stop-opacity=".9"/><stop offset="1" stop-color="#7fcfc0" stop-opacity=".35"/></linearGradient>
+    <linearGradient id="spCap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34508a"/><stop offset="1" stop-color="#1c2c55"/></linearGradient>
+    <linearGradient id="spBag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9955a"/><stop offset="1" stop-color="#8e6235"/></linearGradient>
     <symbol id="star5" viewBox="-12 -12 24 24"><path d="M0-11L3.2-3.6 11-3.4 4.9 1.5 7 9 0 4.7-7 9-4.9 1.5-11-3.4-3.2-3.6z" fill="#f7cf6a" stroke="#fff0c2" stroke-width=".8" stroke-linejoin="round"/></symbol>
   </defs></svg>
   <div class="gem" id="g1" style="left:9%;top:30%"><svg viewBox="0 0 40 48"><use href="#primo"/></svg></div>
-  <div class="gem" id="g2" style="left:16%;top:68%;width:clamp(20px,3.4vmin,32px)"><svg viewBox="0 0 40 48"><use href="#primo"/></svg></div>
+  <div class="gem" id="g2" style="left:21%;top:13%;width:clamp(20px,3.4vmin,32px)"><svg viewBox="0 0 40 48"><use href="#primo"/></svg></div>
   <div class="gem" id="g3" style="right:10%;top:24%;width:clamp(20px,3.4vmin,32px)"><svg viewBox="0 0 40 48"><use href="#primo"/></svg></div>
   <div class="gem" id="g4" style="right:15%;top:66%"><svg viewBox="0 0 40 48"><use href="#primo"/></svg></div>
 
@@ -352,6 +396,51 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
     </div></div>
   </div>
 
+  <div id="pal"><div id="say"></div><svg class="sprite" viewBox="0 0 160 170" aria-hidden="true"><g class="sp-all">
+<circle cx="80" cy="98" r="62" fill="#e0c48a" opacity=".08"/>
+<path class="sp-wl" d="M40 92C18 70 6 84 10 100C14 116 30 118 42 106Z" fill="url(#spWing)" stroke="#bff0e4" stroke-opacity=".7"/>
+<path class="sp-wr" d="M120 92C142 70 154 84 150 100C146 116 130 118 118 106Z" fill="url(#spWing)" stroke="#bff0e4" stroke-opacity=".7"/>
+<g class="sp-ant"><path d="M84 46Q90 30 98 22" fill="none" stroke="#1c2c55" stroke-width="2.5" stroke-linecap="round"/><path d="M99 11Q100 19 108 20Q100 21 99 29Q98 21 90 20Q98 19 99 11z" fill="#f7cf6a" stroke="#fff0c2" stroke-width=".8"/></g>
+<ellipse cx="80" cy="100" rx="46" ry="44" fill="url(#spBody)" stroke="#bdb3dc" stroke-width="1.2"/>
+<ellipse cx="80" cy="116" rx="26" ry="20" fill="#fff" opacity=".55"/>
+<path d="M44 66Q80 34 116 66Q118 74 112 76L48 76Q42 74 44 66Z" fill="url(#spCap)" stroke="#d8b867" stroke-width="1.4"/>
+<path d="M44 74Q80 84 120 72" fill="none" stroke="#d8b867" stroke-width="3" stroke-linecap="round"/>
+<path d="M80 56Q81 61 86 62Q81 63 80 68Q79 63 74 62Q79 61 80 56z" fill="#f7cf6a"/>
+<g class="sp-eyes"><ellipse cx="66" cy="98" rx="6" ry="8" fill="#2d2552"/><ellipse cx="94" cy="98" rx="6" ry="8" fill="#2d2552"/>
+<circle cx="64" cy="95" r="2.4" fill="#fff"/><circle cx="92" cy="95" r="2.4" fill="#fff"/></g>
+<ellipse cx="56" cy="110" rx="6" ry="3" fill="#f2a0a8" opacity=".6"/><ellipse cx="104" cy="110" rx="6" ry="3" fill="#f2a0a8" opacity=".6"/>
+<path d="M74 110Q77 114 80 110Q83 114 86 110" fill="none" stroke="#6b4a5a" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M50 84L112 138" stroke="#8e6235" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="100" y="126" width="30" height="24" rx="4" fill="url(#spBag)" stroke="#5e3f20" stroke-width="1"/>
+<path d="M100 130L115 140L130 130" fill="none" stroke="#f1e9d8" stroke-width="1.6"/>
+<path d="M38 112Q30 118 34 126" fill="none" stroke="#d9d2ec" stroke-width="8" stroke-linecap="round"/>
+<g class="sp-arm"><path d="M122 104Q132 94 132 84" fill="none" stroke="#d9d2ec" stroke-width="8" stroke-linecap="round"/></g>
+</g></svg></div>
+  <div id="intro" role="button" tabindex="0" aria-label="Tap to open the letter">
+    <div class="who"><svg class="sprite" viewBox="0 0 160 170" aria-hidden="true"><g class="sp-all">
+<circle cx="80" cy="98" r="62" fill="#e0c48a" opacity=".08"/>
+<path class="sp-wl" d="M40 92C18 70 6 84 10 100C14 116 30 118 42 106Z" fill="url(#spWing)" stroke="#bff0e4" stroke-opacity=".7"/>
+<path class="sp-wr" d="M120 92C142 70 154 84 150 100C146 116 130 118 118 106Z" fill="url(#spWing)" stroke="#bff0e4" stroke-opacity=".7"/>
+<g class="sp-ant"><path d="M84 46Q90 30 98 22" fill="none" stroke="#1c2c55" stroke-width="2.5" stroke-linecap="round"/><path d="M99 11Q100 19 108 20Q100 21 99 29Q98 21 90 20Q98 19 99 11z" fill="#f7cf6a" stroke="#fff0c2" stroke-width=".8"/></g>
+<ellipse cx="80" cy="100" rx="46" ry="44" fill="url(#spBody)" stroke="#bdb3dc" stroke-width="1.2"/>
+<ellipse cx="80" cy="116" rx="26" ry="20" fill="#fff" opacity=".55"/>
+<path d="M44 66Q80 34 116 66Q118 74 112 76L48 76Q42 74 44 66Z" fill="url(#spCap)" stroke="#d8b867" stroke-width="1.4"/>
+<path d="M44 74Q80 84 120 72" fill="none" stroke="#d8b867" stroke-width="3" stroke-linecap="round"/>
+<path d="M80 56Q81 61 86 62Q81 63 80 68Q79 63 74 62Q79 61 80 56z" fill="#f7cf6a"/>
+<g class="sp-eyes"><ellipse cx="66" cy="98" rx="6" ry="8" fill="#2d2552"/><ellipse cx="94" cy="98" rx="6" ry="8" fill="#2d2552"/>
+<circle cx="64" cy="95" r="2.4" fill="#fff"/><circle cx="92" cy="95" r="2.4" fill="#fff"/></g>
+<ellipse cx="56" cy="110" rx="6" ry="3" fill="#f2a0a8" opacity=".6"/><ellipse cx="104" cy="110" rx="6" ry="3" fill="#f2a0a8" opacity=".6"/>
+<path d="M74 110Q77 114 80 110Q83 114 86 110" fill="none" stroke="#6b4a5a" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M50 84L112 138" stroke="#8e6235" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="100" y="126" width="30" height="24" rx="4" fill="url(#spBag)" stroke="#5e3f20" stroke-width="1"/>
+<path d="M100 130L115 140L130 130" fill="none" stroke="#f1e9d8" stroke-width="1.6"/>
+<path d="M38 112Q30 118 34 126" fill="none" stroke="#d9d2ec" stroke-width="8" stroke-linecap="round"/>
+<g class="sp-arm"><path d="M122 104Q132 94 132 84" fill="none" stroke="#d9d2ec" stroke-width="8" stroke-linecap="round"/></g>
+</g></svg></div>
+    <div class="i1">Incoming mail</div>
+    <div class="i2">A letter has arrived for you</div>
+    <div class="tap">Tap to open</div>
+  </div>
   <div id="rar" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#star5"/></svg><svg viewBox="0 0 24 24"><use href="#star5"/></svg><svg viewBox="0 0 24 24"><use href="#star5"/></svg><svg viewBox="0 0 24 24"><use href="#star5"/></svg><svg viewBox="0 0 24 24"><use href="#star5"/></svg></div>
   <canvas id="fx"></canvas>
 
@@ -452,22 +541,26 @@ function shock(x,y,size,ms){
   d.animate([{transform:'scale(.15)',opacity:.9},{transform:'scale(2.6)',opacity:0}],{duration:ms*K,easing:'cubic-bezier(.1,.7,.2,1)'}).onfinish=()=>d.remove();
 }
 const K=1.0;                         // global tempo: bigger = slower
+
 const wait=ms=>new Promise(r=>setTimeout(r,ms*K));
 const A=(el,kf,o)=>{o=Object.assign({fill:'forwards'},o);o.duration*=K;if(o.delay)o.delay*=K;return el.animate(kf,o)};
 
-const rar=$('#rar'),rarStars=[...document.querySelectorAll('#rar svg')],head=$('#head'),splash=$('#splash'),toast1=$('#toast1'),toast2=$('#toast2'),wind=$('#wind'),gems=[...document.querySelectorAll('.gem')],actions=$('#actions'),ring=$('#ring'),box=$('#box'),lid=$('#lid'),beam=$('#beam'),flash=$('#flash'),env=$('#env'),flap=$('#flap'),card=$('#card'),cardRoot=document.body;
-const all=[rar,...rarStars,head,splash,toast1,toast2,...splash.querySelectorAll('.sp>*'),ring,box,lid,beam,flash,env,flap,card,wind,actions,...gems,...rvs,...letters].filter(Boolean);
+const pal=$('#pal'),sayEl=$('#say'),intro=$('#intro'),rar=$('#rar'),rarStars=[...document.querySelectorAll('#rar svg')],head=$('#head'),splash=$('#splash'),toast1=$('#toast1'),toast2=$('#toast2'),wind=$('#wind'),gems=[...document.querySelectorAll('.gem')],actions=$('#actions'),ring=$('#ring'),box=$('#box'),lid=$('#lid'),beam=$('#beam'),flash=$('#flash'),env=$('#env'),flap=$('#flap'),card=$('#card'),cardRoot=document.body;
+const all=[pal,sayEl,rar,...rarStars,head,splash,toast1,toast2,...splash.querySelectorAll('.sp>*'),ring,box,lid,beam,flash,env,flap,card,wind,actions,...gems,...rvs,...letters].filter(Boolean);
 let run=0;
 
 function reset(){
   all.forEach(e=>e.getAnimations&&e.getAnimations().forEach(a=>a.cancel()));
-  [rar,...rarStars,ring,box,beam,flash,env,card,wind,actions,head,splash,toast1,toast2,...gems].forEach(e=>e.style.opacity=0);
+  [pal,sayEl,rar,...rarStars,ring,box,beam,flash,env,card,wind,actions,head,splash,toast1,toast2,...gems].forEach(e=>e.style.opacity=0);
   document.querySelectorAll('.sig,.skym').forEach(e=>e.remove());
   rvs.forEach(e=>e.style.opacity=0);letters.forEach(e=>e.style.opacity=0);
   stage.classList.remove('done');
 }
+function say(t){if(!t){sayEl.style.opacity=0;return}
+  sayEl.textContent=t;sayEl.getAnimations().forEach(a=>a.cancel());
+  sayEl.animate([{opacity:0,transform:'translateY(8px) scale(.9)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.2,1.2,.4,1)',fill:'forwards'})}
 function showFinal(){
-  reset();head.style.opacity=.75;ring.style.opacity=.6;wind.style.opacity=.4;actions.style.opacity=1;gems.forEach(g=>g.style.opacity=.7);card.style.opacity=1;rvs.forEach(e=>e.style.opacity=1);letters.forEach(e=>e.style.opacity=1);stage.classList.add('done');
+  reset();pal.style.opacity=1;say('Go check your in-game mail!');intro.style.display='none';head.style.opacity=.75;ring.style.opacity=.6;wind.style.opacity=.4;actions.style.opacity=1;gems.forEach(g=>g.style.opacity=.7);card.style.opacity=1;rvs.forEach(e=>e.style.opacity=1);letters.forEach(e=>e.style.opacity=1);stage.classList.add('done');
 }
 
 async function play(){
@@ -493,6 +586,10 @@ async function play(){
   A(head,[{opacity:0},{opacity:.75}],{duration:1200});
   await wait(700);if(!alive())return;
 
+  pal.animate([{opacity:0,transform:'translateY(30px) scale(.4)'},{opacity:1,transform:'translateY(-6px) scale(1.05)',offset:.7},{opacity:1,transform:'none'}],{duration:900,easing:'cubic-bezier(.2,.9,.3,1)',fill:'forwards'});
+  {const r=pal.getBoundingClientRect(),st=stage.getBoundingClientRect();shock(r.left-st.left+r.width/2,r.top-st.top+r.height/2,r.width,900)}
+  setTimeout(()=>alive()&&say('A delivery for you!'),500);
+
   /* 1. ring fades in, box descends in a column of sparkles */
   A(ring,[{opacity:0,transform:'scale(.82) rotate(-12deg)'},{opacity:.55,transform:'scale(1) rotate(0)'}],{duration:2200,easing:'cubic-bezier(.2,.8,.2,1)'});
   await wait(500);if(!alive())return;
@@ -508,6 +605,8 @@ async function play(){
   burst(bp.x,bp.y+50,12,{ang:undefined,speed:2,spread:2,g:.03,life:80,size:5});
   await wait(900);if(!alive())return;
 
+  say('Ooh, what is inside?');
+  await wait(700);if(!alive())return;
   /* 1b. seven element sigils appear and spiral into the box */
   const EL=[['#ec8f6d','M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 3-7 1 2 2 2 3 2-1-3-1-5 0-7z'],
             ['#73b8ea','M12 2C8 8 5 11 5 15a7 7 0 0 0 14 0c0-4-3-7-7-13z'],
@@ -524,6 +623,7 @@ async function play(){
   sigs.forEach(({d,i})=>d.animate([{opacity:0,transform:'scale(.2) rotate(-90deg)'},{opacity:1,transform:'scale(1) rotate(0)'}],{duration:700,delay:i*300,easing:'cubic-bezier(.2,1.3,.4,1)',fill:'forwards'}));
   sigs.forEach(({d,i})=>setTimeout(()=>{if(!alive())return;const r=d.getBoundingClientRect(),st=stage.getBoundingClientRect();
     shock(r.left-st.left+r.width/2,r.top-st.top+r.height/2,46,900)},i*300+300));
+  setTimeout(()=>alive()&&say('All seven elements!'),600);
   await wait(7*300+700);if(!alive())return;
   sigs.forEach(({d,x,y,a,i})=>{
     const mx=cx+Math.cos(a+.9)*R0*.55-x,my=cy+Math.sin(a+.9)*R0*.45-y;
@@ -535,6 +635,7 @@ async function play(){
   flash.animate([{opacity:0},{opacity:.7},{opacity:0}],{duration:700});
 
   /* 1c. five gold stars: the gift is legendary */
+  setTimeout(()=>alive()&&say('Five stars? It is legendary!'),500);
   const br=box.querySelector('svg').getBoundingClientRect(),st0=stage.getBoundingClientRect();
   rar.style.left=(br.left-st0.left+br.width/2)+'px';rar.style.top=(br.top-st0.top-6)+'px';rar.style.opacity=1;
   A(box.querySelector('svg'),[{filter:'drop-shadow(0 18px 24px rgba(0,0,0,.45)) drop-shadow(0 0 22px rgba(224,196,138,.18))'},{filter:'drop-shadow(0 18px 24px rgba(0,0,0,.45)) drop-shadow(0 0 34px rgba(247,207,106,.55))'}],{duration:1200,easing:'ease-out'});
@@ -562,6 +663,7 @@ async function play(){
          {opacity:1,transform:`translate(${-W*.03}px,${by-H*.13}px) scale(.45) rotate(-3deg)`,offset:.18,easing:'cubic-bezier(.2,.8,.3,1)'},
          {opacity:1,transform:`translate(${W*.05}px,${-H*.17}px) scale(.85) rotate(3deg)`,offset:.62,easing:'ease-in-out'},
          {opacity:1,transform:`translate(0,${-H*.015}px) scale(1) rotate(0)`}],{duration:1900,easing:'cubic-bezier(.3,.6,.3,1)'});
+  say('A letter! Let us read it!');
   follow(env,1900*K);
   A(box,[{opacity:1},{opacity:.0,transform:`translateY(${by+H*.1}px) scale(.9)`}],{duration:1600,delay:700,easing:'ease-in'});
   A(beam,[{opacity:.7},{opacity:0}],{duration:1400,delay:600});
@@ -582,6 +684,7 @@ async function play(){
   await wait(900);if(!alive())return;
 
   /* 5. text appears */
+  setTimeout(()=>alive()&&say('Happy Birthday!'),900);
   const seq=[rvs[0],rvs[1]];
   seq.forEach((e,i)=>A(e,[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:700,delay:i*140,easing:'ease-out'}));
   letters.forEach((e,i)=>A(e,[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:900,delay:300+i*60,easing:'cubic-bezier(.25,.8,.25,1)'}));
@@ -593,6 +696,7 @@ async function play(){
   /* 6. in-game style notifications */
   const phone=W<620;
   const toast=(el,hold)=>A(el,[{opacity:0,transform:'translateX(60px)'},{opacity:1,transform:'none',offset:.12},{opacity:1,transform:'none',offset:.85},{opacity:0,transform:'translateX(40px)'}],{duration:hold,easing:'ease-out'});
+  say('Go check your in-game mail!');
   toast(toast1,phone?2400:3600);
   await wait(phone?2200:900);if(!alive())return;
   toast(toast2,phone?2600:3400);
@@ -617,7 +721,21 @@ $('#btnWish').addEventListener('click',e=>{lastBtn=e.currentTarget;wishEl.classL
 $('#wishClose').addEventListener('click',()=>closeM(wishEl));
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(mail.classList.contains('open'))closeM(mail);if(wishEl.classList.contains('open'))closeM(wishEl)}});
 mail.addEventListener('click',e=>{if(e.target===mail)closeM(mail)});
-play();
+let started=false;
+function start(){
+  if(started)return;started=true;
+  if(reduce){intro.style.display='none';play();return}
+  const w=intro.querySelector('.who'),r=w.getBoundingClientRect(),st=stage.getBoundingClientRect();
+  const x=r.left-st.left+r.width/2,y=r.top-st.top+r.height/2;
+  shock(x,y,r.width*1.2,1100);shock(x,y,r.width*1.2,1500);burst(x,y,14,{speed:2,spread:1.6,g:.02,life:70,size:4.5});
+  [...intro.children].forEach((e,i)=>{if(e!==w)e.animate([{opacity:1},{opacity:0,transform:'translateY(10px)'}],{duration:500,fill:'forwards',easing:'ease-in'})});
+  w.animate([{transform:'none',opacity:1},{transform:'translateY(-14px) scale(1.08)',opacity:1,offset:.35},{transform:'translateY(-60px) scale(.2) rotate(30deg)',opacity:0}],{duration:900,easing:'cubic-bezier(.5,0,.7,.4)',fill:'forwards'});
+  flash.animate([{opacity:0},{opacity:.8,offset:.6},{opacity:0}],{duration:1100});
+  setTimeout(()=>{intro.style.display='none';play()},950);
+}
+intro.addEventListener('click',start);
+intro.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();start()}});
+intro.focus({preventScroll:true});
 window.__play=play;
 })();
 </script>
