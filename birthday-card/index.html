@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>New Year gift letter</title>
-<meta name="claude:search" content="An animated New Year greeting card in the style of a fantasy game web event. A gift box appears with sparkles, opens, and a letter flies out and unfolds into a card that says Happy New Year and that a gift is waiting in the in-game mail. Starts by tapping a red wax seal, then shows a mail panel and a wish animation. Dark navy and muted gold.">
+<meta name="claude:search" content="An animated New Year greeting card in the style of a fantasy game web event. A gift box appears with sparkles, opens, and a letter flies out and unfolds into a card that says Happy New Year and that a gift is waiting in the in-game mail. Starts by tapping a red wax seal; a replay button sits at the bottom. Dark navy and muted gold.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;1,600&display=swap" rel="stylesheet">
@@ -286,8 +286,6 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
   <div class="head" id="head">Special Delivery</div>
   <div class="layer" id="count" aria-hidden="true"><span></span></div>
   <div class="layer" id="splash"><div class="sp"><div class="sp1">New Year event</div><div class="spline"></div><div class="sp2">A Gift For You</div><div class="sp3">Celebrating 2027</div></div></div>
-  <div class="toast" id="toast1"><svg viewBox="0 0 24 24" fill="none" stroke="#e0c48a" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/><circle cx="20" cy="5" r="3" fill="#d9644a" stroke="none"/></svg><div><b>New mail received</b><span>Check your in-game mailbox.</span></div></div>
-  <div class="toast t2" id="toast2"><svg viewBox="0 0 48 48"><use href="#moon"/></svg><div><b>Moonlit gift &times;3 sent</b><span>Waiting to be claimed.</span></div></div>
 
   <svg id="wind" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <path d="M-40 520C140 470 220 560 360 510S520 420 640 470"/>
@@ -423,37 +421,9 @@ canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
   <canvas id="fx"></canvas>
 
   <div class="actions" id="actions">
-    <button class="btn primary" id="btnMail" type="button">Open mail</button>
-    <button class="btn primary" id="btnWish" type="button">Make a wish</button>
     <button class="btn ghost" id="replay" type="button">Replay</button>
   </div>
 
-  <div class="modal" id="mail" role="dialog" aria-modal="true" aria-labelledby="mailT">
-    <div class="panel" id="mailPanel">
-      <h2 id="mailT">Happy New Year!</h2>
-      <div class="meta">From: A friend &middot; In-game mail</div>
-      <p>Happy New Year! Three moonlit blessings are on their way to your in-game mail in Genshin Impact. Log in, open the mailbox and claim them whenever you are ready.</p>
-      <h3>Attachments</h3>
-      <div class="slots">
-        <div class="slot r5"><svg viewBox="0 0 48 48"><use href="#moon"/></svg><b>x3</b><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#f6e3a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div></div>
-        <div class="slot r4"><svg viewBox="0 0 40 48"><use href="#primo"/></svg><b>90/day</b><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#f6e3a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div></div>
-        <div class="slot r3"><svg viewBox="0 0 48 48" fill="none" stroke="#f1e9d8" stroke-width="2.4" stroke-linejoin="round"><rect x="7" y="10" width="34" height="30" rx="3"/><path d="M7 18h34M16 6v8M32 6v8"/><text x="24" y="35" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="13" fill="#f1e9d8" stroke="none">90</text></svg><b>days</b><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#f6e3a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div></div>
-      </div>
-      <p class="note">A little hint: one moon a month, three months of light. The real gift is in your in-game mailbox.</p>
-      <div class="row"><button class="btn ghost" id="mailClose" type="button">Close</button><button class="btn primary" id="mailClaim" type="button">Claim all</button></div>
-    </div>
-  </div>
-
-  <div class="modal" id="wish" role="dialog" aria-modal="true" aria-label="Wish result">
-    <div class="sky"></div><div class="beamw"></div><div class="meteor"></div><div class="burst"></div>
-    <div class="reveal">
-      <div class="stars"><svg viewBox="0 0 24 24"><use href="#star5"/></svg><svg viewBox="0 0 24 24"><use href="#star5"/></svg><svg viewBox="0 0 24 24"><use href="#star5"/></svg><svg viewBox="0 0 24 24"><use href="#star5"/></svg><svg viewBox="0 0 24 24"><use href="#star5"/></svg></div>
-      <svg class="wgift" viewBox="0 0 48 48"><use href="#moon"/></svg>
-      <div class="wname">A Moonlit Gift &times;3</div>
-      <div class="wsub">Waiting for you in your in-game mail</div>
-      <button class="btn primary" id="wishClose" type="button">Continue</button>
-    </div>
-  </div>
 </div>
 
 <script>
@@ -551,14 +521,14 @@ const K=1.0;                         // global tempo: bigger = slower
 const wait=ms=>new Promise(r=>setTimeout(r,ms*K));
 const A=(el,kf,o)=>{o=Object.assign({fill:'forwards'},o);o.duration*=K;if(o.delay)o.delay*=K;return el.animate(kf,o)};
 
-const countEl=$('#count span'),intro=$('#intro'),rar=$('#rar'),rarStars=[...document.querySelectorAll('#rar svg')],head=$('#head'),splash=$('#splash'),toast1=$('#toast1'),toast2=$('#toast2'),wind=$('#wind'),gems=[...document.querySelectorAll('.gem')],actions=$('#actions'),ring=$('#ring'),box=$('#box'),lid=$('#lid'),beam=$('#beam'),flash=$('#flash'),env=$('#env'),flap=$('#flap'),card=$('#card'),cardRoot=document.body;
-const all=[...lines,rar,...rarStars,head,splash,toast1,toast2,...splash.querySelectorAll('.sp>*'),ring,box,lid,beam,flash,env,flap,card,wind,actions,...gems,...rvs,...letters].filter(Boolean);
+const countEl=$('#count span'),intro=$('#intro'),rar=$('#rar'),rarStars=[...document.querySelectorAll('#rar svg')],head=$('#head'),splash=$('#splash'),wind=$('#wind'),gems=[...document.querySelectorAll('.gem')],actions=$('#actions'),ring=$('#ring'),box=$('#box'),lid=$('#lid'),beam=$('#beam'),flash=$('#flash'),env=$('#env'),flap=$('#flap'),card=$('#card'),cardRoot=document.body;
+const all=[...lines,rar,...rarStars,head,splash,...splash.querySelectorAll('.sp>*'),ring,box,lid,beam,flash,env,flap,card,wind,actions,...gems,...rvs,...letters].filter(Boolean);
 let run=0;
 
 function reset(){
   countEl.getAnimations().forEach(a=>a.cancel());countEl.style.opacity=0;
   all.forEach(e=>e.getAnimations&&e.getAnimations().forEach(a=>a.cancel()));
-  [rar,...rarStars,ring,box,beam,flash,env,card,wind,actions,head,splash,toast1,toast2,...gems].forEach(e=>e.style.opacity=0);
+  [rar,...rarStars,ring,box,beam,flash,env,card,wind,actions,head,splash,...gems].forEach(e=>e.style.opacity=0);
   document.querySelectorAll('.sig,.skym,.gstar').forEach(e=>e.remove());
   rvs.forEach(e=>e.style.opacity=0);lines.forEach(e=>{e.style.opacity=0;e.classList.remove('in')});
   stage.classList.remove('done');
@@ -717,33 +687,11 @@ async function play(){
   /* finale: fireworks around the card */
   fireworksSide(6,520);
   await wait(1200);if(!alive())return;
-  /* 6. in-game style notifications */
-  const phone=W<620;
-  const toast=(el,hold)=>A(el,[{opacity:0,transform:'translateX(60px)'},{opacity:1,transform:'none',offset:.12},{opacity:1,transform:'none',offset:.85},{opacity:0,transform:'translateX(40px)'}],{duration:hold,easing:'ease-out'});
-  toast(toast1,phone?2400:3600);
-  await wait(phone?2200:900);if(!alive())return;
-  toast(toast2,phone?2600:3400);
-  await wait(900);if(!alive())return;
+  await wait(1800);if(!alive())return;
   A(actions,[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:900,easing:'ease-out'});
   letters.forEach(l=>l.parentElement.classList.add('shine'));
 }
 $('#replay').addEventListener('click',()=>{document.querySelectorAll('#title .l').forEach(l=>l.classList.remove('shine'));P.length=0;play()});
-const mail=$('#mail'),wishEl=$('#wish'),panel=$('#mailPanel'),claim=$('#mailClaim');
-let lastBtn=null;
-function openM(m,btn){lastBtn=btn;m.classList.add('open');const f=m.querySelector('.btn');f&&f.focus()}
-function closeM(m){m.classList.remove('open');wishEl.classList.remove('play');lastBtn&&lastBtn.focus()}
-$('#btnMail').addEventListener('click',e=>openM(mail,e.currentTarget));
-$('#mailClose').addEventListener('click',()=>closeM(mail));
-claim.addEventListener('click',()=>{
-  if(panel.classList.contains('claimed'))return;
-  panel.classList.add('claimed');claim.textContent='Claimed';claim.disabled=true;
-  document.querySelectorAll('.slot').forEach((s,i)=>setTimeout(()=>{const r=s.getBoundingClientRect(),st=stage.getBoundingClientRect();
-    const x=r.left-st.left+r.width/2,y=r.top-st.top+r.height/2;shock(x,y,70,900);burst(x,y,6,{speed:1.4,g:.02,life:60,size:4})},i*140));
-});
-$('#btnWish').addEventListener('click',e=>{lastBtn=e.currentTarget;wishEl.classList.remove('play');void wishEl.offsetWidth;wishEl.classList.add('open','play');wishEl.querySelector('.btn').focus()});
-$('#wishClose').addEventListener('click',()=>closeM(wishEl));
-addEventListener('keydown',e=>{if(e.key==='Escape'){if(mail.classList.contains('open'))closeM(mail);if(wishEl.classList.contains('open'))closeM(wishEl)}});
-mail.addEventListener('click',e=>{if(e.target===mail)closeM(mail)});
 let started=false;
 function start(){
   if(started)return;started=true;
